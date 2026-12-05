@@ -1,43 +1,26 @@
 # CSV Report Automation
 
-Python automation that processes the messy csv file, generates summary reports, and makes plots.
+Clean inconsistent CSV exports and generate a repeatable data-quality report before analysis. The notebook uses Python and pandas to prepare data and Matplotlib to create diagnostic charts.
 
-## Purpose of the Project
+## Features and methodology
 
-This project aims to automate the process of common data cleaning.
+- Normalize column names, trim whitespace, and remove entirely blank or duplicate rows.
+- Detect likely date, numeric and categorical columns using column names and the proportion of values that parse successfully.
+- Write the cleaned data and a report covering row counts, missing values and column summaries.
+- Generate monthly or category-level tables and charts when suitable columns are present.
 
-This script does the following:
+## Installation and usage
 
-- reads in messy csv file
-- cleans column names
-- drops blank rows
-- drops duplicates rows
-- detects numeric columns
-- detects datetime columns
-- generates summary report
-- makes charts
+Open [main.ipynb](main.ipynb) in Google Colab or Jupyter. In a local notebook environment, install the dependencies with `python -m pip install -r requirements.txt`.
 
-This Python project showcases knowledge about data manipulation and reporting and demonstrates understanding of data cleaning principles which are relevant for entry level data and operations positions.
+1. Run the second code cell, which supports selecting the date order.
+2. Enter the path to the input CSV. To reproduce the sample, use [data/sample_orders.csv](data/sample_orders.csv) or upload it to your Colab session.
+3. Enter `y` when asked about day-first dates for the sample. The notebook writes the results to `output/` in its working directory.
 
-## Technologies Used
+## Example results
 
-- Python
-- pandas
-- matplotlib
+The included [sample report](example_output/report.csv) records 31 input rows, one duplicate removed, 30 output rows and four missing cells in the [cleaned CSV](example_output/cleaned_data.csv). The notebook can also generate PNG charts for missing values, numeric distributions, monthly totals and top categories.
 
-## Structure of the Project
+## Limitations
 
-```
-csv-cleaner/
-│
-├── main.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── data/
-│   └── sample_orders.csv
-│
-└── example_output/
-    ├── cleaned_data.csv
-    └── report.csv
+Column detection is heuristic. Identifiers can be detected as numbers, and inconsistent category spellings remain separate. Ambiguous dates depend on the date-order setting. Review detected types and summary metrics before using the output for downstream reporting.
